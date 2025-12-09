@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chains &amp; Ink | Scarlet Ink Books | Dark Romance by Melterman</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Chains &amp; Ink is the dark romance world of Melterman, published under Scarlet Ink Books. Steamy, emotionally intense stories with morally grey characters and taboo love. Read free on Inkitt."
+  />
+  <style>
+    :root {
+      --bg: #050510;
+      --bg-alt: #0c0c1a;
+      --accent: #e91e63;
+      --accent-soft: #ff80ab33;
+      --text: #f5f5f7;
+      --muted: #b3b3c4;
+      --card: #111122;
+      --border: #2b2b40;
+      --radius: 16px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b1324 0, var(--bg) 35%, #02010a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      gap: 12px;
+    }
+
+    .logo-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .logo-main {
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #090918aa;
+      backdrop-filter: blur(8px);
+      width: fit-content;
+    }
+
+    .logo-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 24px;
+      margin-bottom: 56px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #ffdbe7;
+    }
+
+    .hero-tag span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+      margin: 6px 0 10px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease,
+        border-color 0.12s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff2963, #e91e63);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: #0a0a15cc;
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: #141428;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, #2b1120, #050510);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #0a0a18cc;
+    }
+
+    .hero-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .hero-card-footer a {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 16px 16px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .card span.sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 10px 0 14px;
+    }
+
+    .card .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card .card-footer a {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .about-highlight {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #0b0b19;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .social-list {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .social-list li + li {
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo-group">
+        <div class="logo-main">Scarlet Ink Books</div>
+        <div class="logo-sub">Dark Romance &amp; Taboo Love by Melterman</div>
+      </div>
+      <nav>
+        <a href="#books">Books</a>
+        <a href="#about">About</a>
+        <a href="#follow">Follow</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="hero-tag">
+            <span class="dot"></span>
+            Chains &amp; Ink • Dark Romance World
+          </div>
+          <div class="hero-title">By Scarlet Ink Books</div>
+          <h1>
+            <span>Chains &amp; Ink</span><br />
+            Dark, messy romance that doesn’t fade to black.
+          </h1>
+          <p class="lead">
+            Welcome to <strong>Chains &amp; Ink</strong> — the dark romance universe of
+            <strong>Melterman</strong>. Obsessive love, bad decisions, and characters who should
+            absolutely know better—but don’t. If you love morally grey love interests, taboo
+            connections, and unputdownable chapters, you’re in the right place.
+          </p>
+          <div class="hero-buttons">
+            <a
+              class="btn btn-primary"
+              href="https://www.inkitt.com/Melterman"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read my books on Inkitt</a
+            >
+            <a href="#books" class="btn btn-outline">Start with a featured story</a>
+          </div>
+          <div class="hero-meta">
+            Free to read on Inkitt • Feedback and reactions welcome
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Featured Story: Blood in Chains</h2>
+          <div class="pill-row">
+            <span class="pill">Dark Romance</span>
+            <span class="pill">Enemies to Lovers</span>
+            <span class="pill">Morally Grey</span>
+          </div>
+          <p>
+            A ruthless game of power, obsession, and desire. Chains can bind a body—but they can
+            also anchor a heart to exactly the wrong person.
+          </p>
+          <div class="hero-card-footer">
+            <span>Perfect for late-night binge reading.</span>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read Blood in Chains →</a
+            >
+            <!-- TODO: replace # with exact Blood in Chains URL -->
+          </div>
+        </aside>
+      </section>
+
+      <!-- BOOKS -->
+      <section id="books" class="section">
+        <div class="section-header">
+          <h2>Books in Chains &amp; Ink</h2>
+          <p>
+            Dark romance, taboo tension, and stories that walk the line between wrong and
+            irresistible.
+          </p>
+        </div>
+
+        <div class="book-grid">
+          <!-- Book 1 -->
+          <article class="card">
+            <span class="sub">Dark Romance • Enemies to Lovers</span>
+            <h3>Blood in Chains</h3>
+            <p>
+              A sharp-tongued heroine. A dangerous man she should never trust. A connection that
+              feels like a loaded gun—but neither of them can put it down.
+            </p>
+            <div class="card-footer">
+              <span>Ongoing on Inkitt</span>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read on Inkitt →</a
+              >
+              <!-- TODO: replace # with the exact book link -->
+            </div>
+          </article>
+
+          <!-- Book 2 – placeholder -->
+          <article class="card">
+            <span class="sub">Taboo • Obsession</span>
+            <h3>Your Next Book Title</h3>
+            <p>
+              Add a one-sentence hook here: the forbidden connection, the secret they can’t keep,
+              the line they cross and can’t come back from.
+            </p>
+            <div class="card-footer">
+              <span>Coming soon</span>
+              <a
+                href="https://www.inkitt.com/Melterman"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Follow on Inkitt →</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <div class="section-header">
+          <h2>About Chains &amp; Ink</h2>
+          <p>Created by Melterman • Published under Scarlet Ink Books</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-text">
+            <p>
+              <strong>Scarlet Ink Books</strong> is the home of Melterman’s dark, emotionally
+              intense romance.
+            </p>
+            <p>
+              <strong>Chains &amp; Ink</strong> is the world where those stories live—full of
+              obsession, power, and love that crosses all the wrong lines in all the right ways. If
+              you crave tension that snaps like a live wire, chemistry that borders on dangerous,
+              and love stories that don’t always play nice, you’ll feel right at home here.
+            </p>
+            <p>
+              All current books are available to read free on Inkitt, with new chapters, new worlds,
+              and new disasters-in-the-making on the way.
+            </p>
+          </div>
+
+          <div class="about-highlight">
+            <strong>What you’ll find in my books:</strong>
+            <ul class="social-list">
+              <li>• Dark romance &amp; taboo attraction</li>
+              <li>• Enemies-to-lovers and power imbalances</li>
+              <li>• Strong, stubborn heroines who bite back</li>
+              <li>• Antiheroes you shouldn’t love—but will anyway</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOLLOW -->
+      <section id="follow" class="section">
+        <div class="section-header">
+          <h2>Stay in the Chaos</h2>
+          <p>
+            Get updates when new chapters drop, new books launch, or contests go live.
+          </p>
+        </div>
+        <div class="card">
+          <p>
+            Start by following me on Inkitt and social media. Email updates and extras will be
+            coming soon.
+          </p>
+          <ul class="social-list">
+            <li>
+              • <strong>Inkitt:</strong>
+              <a
+                href="https://www.inkitt.com/Melterman"
+                target="_blank"
+                rel="noopener noreferrer"
+                >@Melterman</a
+              >
+            </li>
+            <li>
+              • <strong>TikTok / Clapper:</strong>SatanicGinger
+              <!-- TODO: replace with your actual handle -->
+            </li>
+            <li>
+              • <strong>Email:</strong> hotrodtrucker6321@gmail.com
+              <!-- TODO: replace with your actual contact email -->
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <p>Business, collabs, or just screaming about my characters? Reach out.</p>
+        </div>
+        <div class="card">
+          <p>
+            For anything related to my books, promotions, or collaborations, you can contact me
+            directly:
+          </p>
+          <p><strong>Email:</strong> hotrodtrucker6321@gmail.com</p>
+          <p style="margin-top: 8px; font-size: 0.85rem; color: var(--muted);">
+            I try to respond as soon as I can between writing sessions.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Scarlet Ink Books · Chains &amp; Ink by Melterman</span>
+      <span>Read free on Inkitt • Dark Romance &amp; Taboo Love</span>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
